@@ -1,0 +1,38 @@
+name: Update profile
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-profile.yml'
+      - 'scripts/update_profile.py'
+      - 'scripts/test_update_profile.py'
+  schedule:
+    - cron: '17 6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: profile-refresh
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test profile generator
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Refresh public data
+        run: python3 scripts/update_profile.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit changed files only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/activity-light.svg assets/activity-dark.svg
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Refresh public profile data"
+            git push
+          fi
