@@ -8,11 +8,11 @@ This profile brings together personal applications and earlier programming proje
 ## Selected projects
 
 <!-- PROJECTS:START -->
-<a href="https://github.com/ArtuursG/METEO"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile/meteo-dark.svg"><img src="./assets/profile/meteo-light.svg" alt="METEO: Compare weather forecast models. Built with JavaScript." width="48%"></picture></a>
-<a href="https://github.com/ArtuursG/fantasy-nba"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile/fantasy-nba-dark.svg"><img src="./assets/profile/fantasy-nba-light.svg" alt="Fantasy NBA: Basketball statistics and analytics. Built with Python." width="48%"></picture></a>
+<a href="https://github.com/ArtuursG/METEO"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile/meteo-dark.svg"><img src="./assets/profile/meteo-light.svg" alt="METEO: Compare weather forecast models." width="48%"></picture></a>
+<a href="https://github.com/ArtuursG/fantasy-nba"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile/fantasy-nba-dark.svg"><img src="./assets/profile/fantasy-nba-light.svg" alt="Fantasy NBA: Basketball statistics and analytics." width="48%"></picture></a>
 
-<a href="https://github.com/ArtuursG/fuel-price"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile/fuel-price-dark.svg"><img src="./assets/profile/fuel-price-light.svg" alt="Fuel Price: Track and compare fuel prices. Built with TypeScript." width="48%"></picture></a>
-<a href="https://github.com/ArtuursG/temp-mail"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile/temp-mail-dark.svg"><img src="./assets/profile/temp-mail-light.svg" alt="Temp Mail: Disposable email client. Built with Python." width="48%"></picture></a>
+<a href="https://github.com/ArtuursG/fuel-price"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile/fuel-price-dark.svg"><img src="./assets/profile/fuel-price-light.svg" alt="Fuel Price: Track and compare fuel prices." width="48%"></picture></a>
+<a href="https://github.com/ArtuursG/temp-mail"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile/temp-mail-dark.svg"><img src="./assets/profile/temp-mail-light.svg" alt="Temp Mail: Disposable email client." width="48%"></picture></a>
 
 Live demos: [METEO](https://artuursg.github.io/METEO/), [Fantasy NBA](https://artuursg.github.io/fantasy-nba/), [Temp Mail](https://artuursg.github.io/temp-mail/)
 <!-- PROJECTS:END -->
@@ -27,8 +27,8 @@ ArcGIS, QGIS, Oracle, PostgreSQL and IBM MAS 9.1.
 
 <!-- EARLIER:START -->
 - [CodeAC](https://github.com/ArtuursG/CodeAC): Programming practice and frontend experiments
-- [HomeWorks_Coding_C](https://github.com/ArtuursG/HomeWorks_Coding_C): C / C++ and object-oriented programming
-- [HomeWorks_WEB](https://github.com/ArtuursG/HomeWorks_WEB): School web development projects
+- [HomeWorks\_Coding\_C](https://github.com/ArtuursG/HomeWorks_Coding_C): C / C++ and object-oriented programming
+- [HomeWorks\_WEB](https://github.com/ArtuursG/HomeWorks_WEB): School web development projects
 - [Python](https://github.com/ArtuursG/Python): Scripts, automation and data experiments
 - [Running Coach](https://github.com/ArtuursG/running-coach): Open-source project and learning
 <!-- EARLIER:END -->
@@ -37,12 +37,14 @@ ArcGIS, QGIS, Oracle, PostgreSQL and IBM MAS 9.1.
 <summary>Public activity and additional repositories</summary>
 
 <!-- ACTIVITY:START -->
+**9** public projects, **6** primary languages, **0** stars across public projects
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
-  <img alt="Public events in the last 14 days" src="./assets/activity-light.svg" width="500">
+  <img alt="Public events in recent 14 days" src="./assets/activity-light.svg" width="500">
 </picture>
 
-Public events from GitHub's API. Updated daily; this is not the GitHub contribution total.
+*Updated daily from GitHub's public APIs; recent event results are limited to the public API's available history (up to 300). This is not the GitHub contributions count.*
 <!-- ACTIVITY:END -->
 
 <!-- ADDITIONAL:START -->
