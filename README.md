@@ -1,65 +1,61 @@
-# ARTHUR.DEV
+# Arthur
 
-Geospatial systems, databases and software development.
+I work with geospatial systems and databases, and build practical tools.
+This profile brings together personal applications and earlier programming projects.
 
-[LinkedIn](https://www.linkedin.com/in/artuursg/) / [Repositories](https://github.com/ArtuursG?tab=repositories)
+[LinkedIn](https://www.linkedin.com/in/artuursg/) &nbsp;&nbsp; [GitHub repositories](https://github.com/ArtuursG?tab=repositories)
 
-<!-- SUMMARY:START -->
-| Public projects | Programming foundations | Specialization |
-| :---: | :---: | :---: |
-| **9** | C / C++ | GIS and SQL |
-<!-- SUMMARY:END -->
+## Selected projects
 
 <!-- PROJECTS:START -->
-## 01 / Featured applications
+<a href="https://github.com/ArtuursG/METEO"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile/meteo-dark.svg"><img src="./assets/profile/meteo-light.svg" alt="METEO: Compare weather forecast models. Built with JavaScript." width="48%"></picture></a>
+<a href="https://github.com/ArtuursG/fantasy-nba"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile/fantasy-nba-dark.svg"><img src="./assets/profile/fantasy-nba-light.svg" alt="Fantasy NBA: Basketball statistics and analytics. Built with Python." width="48%"></picture></a>
 
-| Project | Focus | Links |
-| :--- | :--- | :--- |
-| [**METEO**](https://github.com/ArtuursG/METEO) | Weather model comparison and visualization | [Live](https://artuursg.github.io/METEO/) / [![CI](https://github.com/ArtuursG/METEO/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ArtuursG/METEO/actions/workflows/ci.yml) |
-| [**Fantasy NBA**](https://github.com/ArtuursG/fantasy-nba) | Basketball analytics | [Live](https://artuursg.github.io/fantasy-nba/) |
-| [**Fuel Price**](https://github.com/ArtuursG/fuel-price) | Fuel price tracking |  |
-| [**Temp Mail**](https://github.com/ArtuursG/temp-mail) | Disposable email client | [Live](https://artuursg.github.io/temp-mail/) |
+<a href="https://github.com/ArtuursG/fuel-price"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile/fuel-price-dark.svg"><img src="./assets/profile/fuel-price-light.svg" alt="Fuel Price: Track and compare fuel prices. Built with TypeScript." width="48%"></picture></a>
+<a href="https://github.com/ArtuursG/temp-mail"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile/temp-mail-dark.svg"><img src="./assets/profile/temp-mail-light.svg" alt="Temp Mail: Disposable email client. Built with Python." width="48%"></picture></a>
 
-## 02 / Experiments & learning
-
-[**Python**](https://github.com/ArtuursG/Python) / [**Running Coach**](https://github.com/ArtuursG/running-coach)
-
-## 03 / Academic archive
-
-| Repository | Coursework |
-| :--- | :--- |
-| [**CodeAC**](https://github.com/ArtuursG/CodeAC) | C++ programs and frontend practice |
-| [**HomeWorks\_Coding\_C**](https://github.com/ArtuursG/HomeWorks_Coding_C) | OOP, STL and programming foundations |
-| [**HomeWorks\_WEB**](https://github.com/ArtuursG/HomeWorks_WEB) | HTML, CSS and JavaScript |
+Live demos: [METEO](https://artuursg.github.io/METEO/), [Fantasy NBA](https://artuursg.github.io/fantasy-nba/), [Temp Mail](https://artuursg.github.io/temp-mail/)
 <!-- PROJECTS:END -->
 
-## 04 / Technology
+## Tools
 
-| Area | Tools |
-| :--- | :--- |
-| Programming | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="32" height="32" alt="Python" title="Python"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" width="32" height="32" alt="C++" title="C++"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" width="32" height="32" alt="JavaScript" title="JavaScript"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" width="32" height="32" alt="TypeScript" title="TypeScript"> |
-| Web | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" width="32" height="32" alt="HTML5" title="HTML5"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" width="32" height="32" alt="CSS3" title="CSS3"> |
-| Databases | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" width="32" height="32" alt="PostgreSQL" title="PostgreSQL"> PostgreSQL <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/oracle/oracle-original.svg" width="32" height="32" alt="Oracle" title="Oracle"> Oracle |
-| GIS | <img src="https://raw.githubusercontent.com/qgis/QGIS/master/images/icons/qgis_icon.svg" width="32" height="32" alt="QGIS" title="QGIS"> QGIS, ArcGIS |
-| Development tools | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" width="32" height="32" alt="Git" title="Git"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" width="32" height="32" alt="Docker" title="Docker"> |
+<img alt="Python" title="Python" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="34" height="34"> &nbsp; <img alt="C++" title="C++" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" width="34" height="34"> &nbsp; <img alt="JavaScript" title="JavaScript" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" width="34" height="34"> &nbsp; <img alt="TypeScript" title="TypeScript" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" width="34" height="34"> &nbsp; <img alt="HTML5" title="HTML5" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" width="34" height="34"> &nbsp; <img alt="CSS3" title="CSS3" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" width="34" height="34"> &nbsp; <img alt="PostgreSQL" title="PostgreSQL" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" width="34" height="34"> &nbsp; <img alt="Oracle" title="Oracle" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/oracle/oracle-original.svg" width="34" height="34"> &nbsp; <img alt="QGIS" title="QGIS" src="https://raw.githubusercontent.com/qgis/QGIS/master/images/icons/qgis_icon.svg" width="34" height="34"> &nbsp; <img alt="Git" title="Git" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" width="34" height="34"> &nbsp; <img alt="Docker" title="Docker" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" width="34" height="34"> &nbsp; 
 
-Enterprise systems: IBM MAS 9.1.
+ArcGIS, QGIS, Oracle, PostgreSQL and IBM MAS 9.1.
 
-## 05 / Public activity
+## Earlier work
+
+<!-- EARLIER:START -->
+- [CodeAC](https://github.com/ArtuursG/CodeAC): Programming practice and frontend experiments
+- [HomeWorks_Coding_C](https://github.com/ArtuursG/HomeWorks_Coding_C): C / C++ and object-oriented programming
+- [HomeWorks_WEB](https://github.com/ArtuursG/HomeWorks_WEB): School web development projects
+- [Python](https://github.com/ArtuursG/Python): Scripts, automation and data experiments
+- [Running Coach](https://github.com/ArtuursG/running-coach): Open-source project and learning
+<!-- EARLIER:END -->
+
+<details>
+<summary>Public activity and additional repositories</summary>
 
 <!-- ACTIVITY:START -->
-**6** primary languages, **0** stars across public projects
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
-  <img alt="Public events in recent 14 days" src="./assets/activity-light.svg" width="500">
+  <img alt="Public events in the last 14 days" src="./assets/activity-light.svg" width="500">
 </picture>
 
-*Updated daily from GitHub's public APIs; recent event results are limited to the public API's available history (up to 300). This is not the GitHub contributions count.*
+Public events from GitHub's API. Updated daily; this is not the GitHub contribution total.
 <!-- ACTIVITY:END -->
 
-Full contribution history below on this profile.
+<!-- ADDITIONAL:START -->
+[All public repositories](https://github.com/ArtuursG?tab=repositories)
 
-## Security
+[![METEO CI](https://github.com/ArtuursG/METEO/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ArtuursG/METEO/actions/workflows/ci.yml)
+<!-- ADDITIONAL:END -->
+
+</details>
+
+<details>
+<summary>TryHackMe</summary>
 
 [![TryHackMe Badge](https://tryhackme-badges.s3.amazonaws.com/ArtuursG.png)](https://tryhackme.com/p/ArtuursG)
+
+</details>

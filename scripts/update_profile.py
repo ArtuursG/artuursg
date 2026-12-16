@@ -9,24 +9,19 @@ from urllib.request import Request, urlopen
 
 OWNER = "ArtuursG"
 ROOT = Path(__file__).resolve().parents[1]
-GROUPS = (
-    "01 / Featured applications", "02 / Experiments & learning",
-    "03 / Academic archive", "Other public projects",
+FEATURED = (
+    ("meteo", "METEO", "meteo", "Compare weather forecast models.", "https://artuursg.github.io/METEO/"),
+    ("fantasy-nba", "Fantasy NBA", "fantasy-nba", "Basketball statistics and analytics.", "https://artuursg.github.io/fantasy-nba/"),
+    ("fuel-price", "Fuel Price", "fuel-price", "Track and compare fuel prices.", None),
+    ("temp-mail", "Temp Mail", "temp-mail", "Disposable email client.", "https://artuursg.github.io/temp-mail/"),
 )
-# Display names and editorial descriptions, kept separate from API metadata.
-PROJECTS = {
-    "meteo": (0, "METEO", "Weather model comparison and visualization", "https://artuursg.github.io/METEO/", "ci.yml"),
-    "fantasy-nba": (0, "Fantasy NBA", "Basketball analytics", "https://artuursg.github.io/fantasy-nba/", None),
-    "fuel-price": (0, "Fuel Price", "Fuel price tracking", None, None),
-    "temp-mail": (0, "Temp Mail", "Disposable email client", "https://artuursg.github.io/temp-mail/", None),
-    "python": (1, "Python", "Automation and programming experiments", None, None),
-    "running-coach": (1, "Running Coach", "Open-source running coach", None, None),
-    "sqlquest": (1, "SQLQuest", "Fork of the open-source SQL learning platform", None, None),
-    "codeac": (2, "CodeAC", "C++ programs and frontend practice", None, None),
-    "homeworks_coding_c": (2, "HomeWorks_Coding_C", "OOP, STL and programming foundations", None, None),
-    "homeworks_web": (2, "HomeWorks_WEB", "HTML, CSS and JavaScript", None, None),
-}
-TOPICS = {"application": 0, "data": 0, "experiment": 1, "open-source": 1, "academic": 2}
+EARLIER = (
+    ("codeac", "CodeAC", "Programming practice and frontend experiments"),
+    ("homeworks_coding_c", "HomeWorks_Coding_C", "C / C++ and object-oriented programming"),
+    ("homeworks_web", "HomeWorks_WEB", "School web development projects"),
+    ("python", "Python", "Scripts, automation and data experiments"),
+    ("running-coach", "Running Coach", "Open-source project and learning"),
+)
 
 def api(path):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "artuursg-profile-updater"}
@@ -59,50 +54,52 @@ def md(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     return re.sub(r"([\\|\[\]*_\x60])", r"\\\1", s)
 
-def summary(repos):
-    return (
-        "| Public projects | Programming foundations | Specialization |\n"
-        "| :---: | :---: | :---: |\n"
-        f"| **{len(visible(repos))}** | C / C++ | GIS and SQL |"
-    )
-
-def catalog(repos):
-    groups = [[] for _ in GROUPS]
-    for r in visible(repos):
-        key = r["name"].lower()
-        url = f"https://github.com/{OWNER}/{r['name']}"
-        if key in PROJECTS:
-            group, name, desc, live, workflow = PROJECTS[key]
-            order = list(PROJECTS).index(key)
-        else:
-            group = next((TOPICS[t] for t in r.get("topics", []) if t in TOPICS), 1 if r.get("fork") else 3)
-            name, desc, live, workflow = r["name"], r.get("description") or "View repository for details.", None, None
-            order = 100
-        links = []
-        if live:
-            links.append(f"[Live]({live})")
-        if workflow:
-            branch = r.get("default_branch", "main")
-            links.append(f"[![CI]({url}/actions/workflows/{workflow}/badge.svg?branch={branch})]({url}/actions/workflows/{workflow})")
-        suffix = " (archived)" if r.get("archived") else ""
-        link = f"[**{md(name)}**]({url}){suffix}"
-        groups[group].append((order, name.lower(), link, md(desc), " / ".join(links)))
-    blocks = []
-    for group_index, (group, items) in enumerate(zip(GROUPS, groups)):
-        if not items:
+def card_catalog(repos):
+    from html import escape
+    known = {r["name"].lower(): r for r in visible(repos)}
+    cards = []
+    live = []
+    for key, name, slug, desc, demo in FEATURED:
+        if key not in known:
             continue
-        lines = [f"## {group}", ""]
-        sorted_items = sorted(items)
-        if group_index == 1:
-            lines.append(" / ".join(item[2] for item in sorted_items))
-        elif group_index == 2:
-            lines += ["| Repository | Coursework |", "| :--- | :--- |"]
-            lines += [f"| {link} | {desc} |" for _, _, link, desc, _ in sorted_items]
-        else:
-            lines += ["| Project | Focus | Links |", "| :--- | :--- | :--- |"]
-            lines += [f"| {link} | {desc} | {links} |" for _, _, link, desc, links in sorted_items]
-        blocks.append("\n".join(lines))
-    return "\n\n".join(blocks) or "No public projects found."
+        r = known[key]
+        url = f"https://github.com/{OWNER}/{r['name']}"
+        alt = escape(f"{name}: {desc}", quote=True)
+        cards.append(f'<a href="{url}"><picture><source media="(prefers-color-scheme: dark)" '
+                     f'srcset="./assets/profile/{slug}-dark.svg"><img src="./assets/profile/{slug}-light.svg" '
+                     f'alt="{alt}" width="48%"></picture></a>')
+        if demo:
+            live.append(f"[{name}]({demo})")
+    if not cards:
+        return "No featured public projects."
+    body = "\n\n".join("\n".join(cards[i:i+2]) for i in range(0, len(cards), 2))
+    if live:
+        body += "\n\nLive demos: " + ", ".join(live)
+    return body
+
+def earlier_catalog(repos):
+    known = {r["name"].lower(): r for r in visible(repos)}
+    lines = []
+    for key, name, description in EARLIER:
+        if key in known:
+            url = f"https://github.com/{OWNER}/{known[key]['name']}"
+            lines.append(f"- [{md(name)}]({url}): {md(description)}")
+    return "\n".join(lines) or "No public earlier projects."
+
+def additional_catalog(repos):
+    curated = {t[0] for t in FEATURED} | {t[0] for t in EARLIER}
+    public = visible(repos)
+    lines = []
+    for r in sorted(public, key=lambda x: x["name"].lower()):
+        if r["name"].lower() in curated:
+            continue
+        url = f"https://github.com/{OWNER}/{r['name']}"
+        lines.append(f"- [{md(r['name'])}]({url})")
+    lines.append(f"[All public repositories](https://github.com/{OWNER}?tab=repositories)")
+    if any(r["name"].lower() == "meteo" for r in public):
+        url = f"https://github.com/{OWNER}/METEO/actions/workflows/ci.yml"
+        lines += ["", f"[![METEO CI]({url}/badge.svg?branch=main)]({url})"]
+    return "\n".join(lines)
 
 def activity(repos, events, now):
     repos = visible(repos)
@@ -117,7 +114,7 @@ def activity(repos, events, now):
     languages = len({r.get("language") for r in repos if r.get("language")})
     stars = sum(r.get("stargazers_count", 0) for r in repos)
     # This is public API event activity, not the contributions statistic.
-    line = f"**{languages}** primary languages, **{stars}** stars across public projects"
+    line = f"**{len(repos)}** public projects, **{languages}** primary languages, **{stars}** stars across public projects"
     peak = max(days.values(), default=0)
     for dark in (True, False):
         bg, ink, muted, inactive, active = ("#0d1117", "#e6edf3", "#8b949e", "#21262d", "#58a6ff") if dark else ("#ffffff", "#24292f", "#57606a", "#eaeef2", "#0969da")
@@ -142,8 +139,9 @@ def main():
     events = pages(f"/users/{OWNER}/events/public", max_pages=3)
     path = ROOT / "README.md"
     original = path.read_text(encoding="utf-8")
-    updated = replace(original, "SUMMARY", summary(repos))
-    updated = replace(updated, "PROJECTS", catalog(repos))
+    updated = replace(original, "PROJECTS", card_catalog(repos))
+    updated = replace(updated, "EARLIER", earlier_catalog(repos))
+    updated = replace(updated, "ADDITIONAL", additional_catalog(repos))
     updated = replace(updated, "ACTIVITY", activity(repos, events, datetime.now(timezone.utc)))
     path.write_text(updated, encoding="utf-8")
 
