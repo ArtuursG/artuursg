@@ -1,5 +1,3 @@
-# Arthur
-
 I work with geospatial systems and databases, and build practical tools.
 This profile brings together personal applications and earlier programming projects.
 
