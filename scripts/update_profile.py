@@ -10,21 +10,21 @@ from urllib.request import Request, urlopen
 OWNER = "ArtuursG"
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = (
-    "Applications & data", "Open source & experiments",
-    "Academic collection", "Other projects",
+    "01 / Featured applications", "02 / Experiments & learning",
+    "03 / Academic archive", "Other public projects",
 )
 # Display names and editorial descriptions, kept separate from API metadata.
 PROJECTS = {
-    "meteo": (0, "METEO", "Compare global weather forecast models with charts and weather maps.", "https://artuursg.github.io/METEO/", "ci.yml"),
-    "fantasy-nba": (0, "Fantasy NBA", "ESPN fantasy basketball analytics, matchup forecasts and lineup decisions.", "https://artuursg.github.io/fantasy-nba/", None),
-    "fuel-price": (0, "Fuel Price", "Fuel price project.", None, None),
-    "temp-mail": (0, "Temp Mail", "Disposable email client with verification-code detection, multilingual UI and light/dark themes.", "https://artuursg.github.io/temp-mail/", None),
-    "running-coach": (1, "Running Coach", "Open-source running coach; fork for exploring training and session analysis.", None, None),
-    "python": (1, "Python Scripts", "Automation, API visualizations and programming experiments.", None, None),
-    "sqlquest": (1, "SQLQuest", "Fork of the open-source SQL learning platform.", None, None),
-    "codeac": (2, "CodeAC", "C++ and frontend practice, small programs and snippets.", None, None),
-    "homeworks_coding_c": (2, "C++ Homeworks", "OOP, polymorphism, operator overloading, STL and game logic.", None, None),
-    "homeworks_web": (2, "Web Homeworks", "HTML, CSS and JavaScript assignments and experiments.", None, None),
+    "meteo": (0, "METEO", "Weather model comparison and visualization", "https://artuursg.github.io/METEO/", "ci.yml"),
+    "fantasy-nba": (0, "Fantasy NBA", "Basketball analytics", "https://artuursg.github.io/fantasy-nba/", None),
+    "fuel-price": (0, "Fuel Price", "Fuel price tracking", None, None),
+    "temp-mail": (0, "Temp Mail", "Disposable email client", "https://artuursg.github.io/temp-mail/", None),
+    "python": (1, "Python", "Automation and programming experiments", None, None),
+    "running-coach": (1, "Running Coach", "Open-source running coach", None, None),
+    "sqlquest": (1, "SQLQuest", "Fork of the open-source SQL learning platform", None, None),
+    "codeac": (2, "CodeAC", "C++ programs and frontend practice", None, None),
+    "homeworks_coding_c": (2, "HomeWorks_Coding_C", "OOP, STL and programming foundations", None, None),
+    "homeworks_web": (2, "HomeWorks_WEB", "HTML, CSS and JavaScript", None, None),
 }
 TOPICS = {"application": 0, "data": 0, "experiment": 1, "open-source": 1, "academic": 2}
 
@@ -55,9 +55,16 @@ def visible(repos):
 
 def md(s):
     # Prevent API-provided descriptions from becoming HTML or Markdown syntax.
-    s = str(s).replace("\n", " ").replace("\r", " ").strip()
+    s = str(s).replace("\n", " ").replace("\r", " ").replace("·", "/").strip()
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     return re.sub(r"([\\|\[\]*_\x60])", r"\\\1", s)
+
+def summary(repos):
+    return (
+        "| Public projects | Programming foundations | Specialization |\n"
+        "| :---: | :---: | :---: |\n"
+        f"| **{len(visible(repos))}** | C / C++ | GIS and SQL |"
+    )
 
 def catalog(repos):
     groups = [[] for _ in GROUPS]
@@ -71,24 +78,29 @@ def catalog(repos):
             group = next((TOPICS[t] for t in r.get("topics", []) if t in TOPICS), 1 if r.get("fork") else 3)
             name, desc, live, workflow = r["name"], r.get("description") or "View repository for details.", None, None
             order = 100
-        links = f"[Code]({url})"
+        links = []
         if live:
-            links += f" · [Live]({live})"
+            links.append(f"[Live]({live})")
         if workflow:
             branch = r.get("default_branch", "main")
-            links += f" · [![CI]({url}/actions/workflows/{workflow}/badge.svg?branch={branch})]({url}/actions/workflows/{workflow})"
+            links.append(f"[![CI]({url}/actions/workflows/{workflow}/badge.svg?branch={branch})]({url}/actions/workflows/{workflow})")
         suffix = " (archived)" if r.get("archived") else ""
-        language = r.get("language") or "—"
-        groups[group].append((order, name.lower(), f"| **{md(name)}**{suffix} | {md(desc)} | {md(language)} | {links} |"))
+        link = f"[**{md(name)}**]({url}){suffix}"
+        groups[group].append((order, name.lower(), link, md(desc), " / ".join(links)))
     blocks = []
-    for group, items in zip(GROUPS, groups):
+    for group_index, (group, items) in enumerate(zip(GROUPS, groups)):
         if not items:
             continue
-        lines = [f"### {group}", ""]
-        if group == "Academic collection":
-            lines += ["Where my software development journey began.", ""]
-        lines += ["| Project | Description | Language | Links |", "| :--- | :--- | :--- | :--- |"]
-        lines += [item[2] for item in sorted(items)]
+        lines = [f"## {group}", ""]
+        sorted_items = sorted(items)
+        if group_index == 1:
+            lines.append(" / ".join(item[2] for item in sorted_items))
+        elif group_index == 2:
+            lines += ["| Repository | Coursework |", "| :--- | :--- |"]
+            lines += [f"| {link} | {desc} |" for _, _, link, desc, _ in sorted_items]
+        else:
+            lines += ["| Project | Focus | Links |", "| :--- | :--- | :--- |"]
+            lines += [f"| {link} | {desc} | {links} |" for _, _, link, desc, links in sorted_items]
         blocks.append("\n".join(lines))
     return "\n\n".join(blocks) or "No public projects found."
 
@@ -105,12 +117,12 @@ def activity(repos, events, now):
     languages = len({r.get("language") for r in repos if r.get("language")})
     stars = sum(r.get("stargazers_count", 0) for r in repos)
     # This is public API event activity, not the contributions statistic.
-    line = " · ".join([f"**{len(repos)}** public projects", f"**{languages}** primary languages", f"**{stars}** stars across these projects"])
+    line = f"**{languages}** primary languages, **{stars}** stars across public projects"
     peak = max(days.values(), default=0)
     for dark in (True, False):
         bg, ink, muted, inactive, active = ("#0d1117", "#e6edf3", "#8b949e", "#21262d", "#58a6ff") if dark else ("#ffffff", "#24292f", "#57606a", "#eaeef2", "#0969da")
         bars = "".join(f'<rect x="{22+i*33}" y="{95-max(3,round(56*days[d]/max(1,peak)))}" width="21" height="{max(3,round(56*days[d]/max(1,peak)))}" rx="3" fill="{active if days[d] else inactive}"><title>{d}: {days[d]} public events returned</title></rect>' for i,d in enumerate(dates))
-        svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="500" height="124" viewBox="0 0 500 124" role="img" aria-labelledby="t"><title id="t">Public events in the last 14 days, UTC</title><rect width="500" height="124" rx="10" fill="{bg}"/><text x="22" y="23" font-size="12" font-family="system-ui,sans-serif" fill="{ink}">PUBLIC EVENTS · LAST 14 DAYS (UTC)</text>{bars}<text x="22" y="113" font-family="system-ui,sans-serif" font-size="10" fill="{muted}">{dates[0].isoformat()}</text><text x="475" y="113" text-anchor="end" font-family="system-ui,sans-serif" font-size="10" fill="{muted}">{dates[-1].isoformat()}</text></svg>\n'
+        svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="500" height="124" viewBox="0 0 500 124" role="img" aria-labelledby="t"><title id="t">Public events in the last 14 days, UTC</title><rect width="500" height="124" rx="10" fill="{bg}"/><text x="22" y="23" font-size="12" font-family="system-ui,sans-serif" fill="{ink}">PUBLIC EVENTS / LAST 14 DAYS (UTC)</text>{bars}<text x="22" y="113" font-family="system-ui,sans-serif" font-size="10" fill="{muted}">{dates[0].isoformat()}</text><text x="475" y="113" text-anchor="end" font-family="system-ui,sans-serif" font-size="10" fill="{muted}">{dates[-1].isoformat()}</text></svg>\n'
         (ROOT / "assets").mkdir(exist_ok=True)
         (ROOT / "assets" / f"activity-{'dark' if dark else 'light'}.svg").write_text(svg, encoding="utf-8")
     return line + "\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"./assets/activity-dark.svg\">\n  <img alt=\"Public events in recent 14 days\" src=\"./assets/activity-light.svg\" width=\"500\">\n</picture>\n\n*Updated daily from GitHub's public APIs; recent event results are limited to the public API's available history (up to 300). This is not the GitHub contributions count.*"
@@ -130,7 +142,8 @@ def main():
     events = pages(f"/users/{OWNER}/events/public", max_pages=3)
     path = ROOT / "README.md"
     original = path.read_text(encoding="utf-8")
-    updated = replace(original, "PROJECTS", catalog(repos))
+    updated = replace(original, "SUMMARY", summary(repos))
+    updated = replace(updated, "PROJECTS", catalog(repos))
     updated = replace(updated, "ACTIVITY", activity(repos, events, datetime.now(timezone.utc)))
     path.write_text(updated, encoding="utf-8")
 
